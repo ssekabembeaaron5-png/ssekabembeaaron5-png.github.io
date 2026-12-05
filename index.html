@@ -15,173 +15,149 @@
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: #f0f5fc;
-  color: #17243a;
+  background: #f3f6fb;
+  color: #222;
 }
 
 header {
-  background: linear-gradient(135deg, #0754a6, #1688e8);
+  background: #0878d1;
   color: white;
+  padding: 18px;
   text-align: center;
-  padding: 25px 15px;
 }
 
 .logo {
-  width: 85px;
-  height: 85px;
+  width: 95px;
+  height: 95px;
   object-fit: contain;
-  border: 3px solid white;
-  border-radius: 15px;
   background: white;
-  padding: 4px;
+  border-radius: 12px;
+  padding: 5px;
 }
 
-header h1 {
-  margin: 12px 0 5px;
-  letter-spacing: 2px;
+header h2 {
+  margin: 8px 0 3px;
 }
 
 header p {
-  margin: 5px;
+  margin: 4px;
 }
 
 main {
   max-width: 500px;
-  margin: 25px auto;
+  margin: 20px auto;
   padding: 15px;
-}
-
-.screen {
-  display: none;
-}
-
-.screen.active {
-  display: block;
 }
 
 .panel {
   background: white;
-  border-radius: 15px;
-  padding: 22px;
-  box-shadow: 0 4px 15px rgba(0,0,0,.07);
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px #00000012;
 }
 
-h2 {
+h3 {
   text-align: center;
-  color: #0754a6;
-}
-
-.subtitle {
-  text-align: center;
-  color: #64748b;
-}
-
-.networks {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px;
-  margin-top: 25px;
 }
 
 .network {
+  width: 100%;
+  padding: 22px;
   border: none;
   border-radius: 12px;
-  padding: 25px 10px;
+  margin: 10px 0;
   font-size: 20px;
   font-weight: bold;
   cursor: pointer;
 }
 
-.mtn {
-  background: #ffdf00;
+.mtn-choice {
+  background: #ffcc00;
   color: #222;
 }
 
-.airtel {
-  background: #e5252a;
+.airtel-choice {
+  background: #e5232e;
   color: white;
 }
 
 .bundle {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
+  width: 100%;
   background: white;
-  border: 1px solid #dce5f0;
+  border: 2px solid var(--theme);
   border-radius: 10px;
-  padding: 14px;
-  margin: 10px 0;
-}
-
-.bundle button {
-  background: #0866c5;
-  color: white;
-  border: none;
-  border-radius: 7px;
-  padding: 10px 15px;
+  padding: 15px;
+  margin: 8px 0;
+  text-align: left;
+  font-size: 16px;
   cursor: pointer;
 }
 
-label {
+.bundle strong {
   display: block;
-  margin-top: 18px;
-  font-weight: bold;
+  margin-bottom: 5px;
 }
 
-input, select {
-  width: 100%;
-  padding: 14px;
-  margin-top: 8px;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  font-size: 16px;
+.bundle:hover {
+  background: var(--light);
 }
 
-.action {
+.primary {
   width: 100%;
   padding: 14px;
-  margin-top: 18px;
-  background: #0866c5;
-  color: white;
   border: none;
   border-radius: 9px;
+  background: var(--theme);
+  color: var(--button-text);
   font-size: 16px;
   font-weight: bold;
   cursor: pointer;
+  margin-top: 12px;
 }
 
 .back {
   width: 100%;
-  padding: 13px;
-  margin-top: 12px;
-  background: #e8f1fc;
-  color: #0754a6;
-  border: none;
+  padding: 12px;
+  margin-top: 10px;
+  border: 1px solid #888;
+  background: white;
   border-radius: 9px;
-  font-weight: bold;
   cursor: pointer;
+  font-size: 15px;
 }
 
-.detail {
-  padding: 12px 0;
-  border-bottom: 1px solid #e5eaf0;
+input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #aaa;
+  border-radius: 8px;
+  font-size: 16px;
+  margin: 10px 0;
+}
+
+.details {
+  background: var(--light);
+  padding: 14px;
+  border-radius: 10px;
+  line-height: 1.9;
 }
 
 .notice {
-  background: #fff5d8;
-  color: #76520a;
-  padding: 13px;
+  background: #fff3cd;
+  padding: 12px;
   border-radius: 8px;
   font-size: 14px;
   line-height: 1.5;
-  margin-top: 15px;
+}
+
+.hidden {
+  display: none;
 }
 
 footer {
   text-align: center;
-  color: #64748b;
-  padding: 25px;
+  padding: 20px;
+  color: #666;
   font-size: 13px;
 }
 </style>
@@ -189,166 +165,96 @@ footer {
 
 <body>
 
-<header>
+<header id="header">
   <img class="logo"
   src="https://i.postimg.cc/v4VGj6km/file-000000005dd482118f7f9df5e8787ccd.jpg"
-  alt="DARON ICE logo">
+  alt="DARON ICE Logo">
 
-  <h1>DARON ICE</h1>
+  <h2>DARON ICE</h2>
   <p>DATA & AIRTIME</p>
-  <p>Fast • Safe • Reliable</p>
 </header>
 
 <main>
 
-<!-- SCREEN 1: NETWORK -->
-<section id="home" class="screen active">
-  <div class="panel">
-    <h2>Welcome!</h2>
-    <p class="subtitle">Choose your network to continue.</p>
+  <!-- NETWORK SELECTION -->
+  <section id="home" class="panel">
+    <h3>Choose Your Network</h3>
 
-    <div class="networks">
-      <button class="network mtn"
-      onclick="showBundles('MTN')">
-        MTN
-      </button>
+    <button class="network mtn-choice"
+      onclick="selectNetwork('MTN')">
+      MTN
+    </button>
 
-      <button class="network airtel"
-      onclick="showBundles('Airtel')">
-        AIRTEL
-      </button>
-    </div>
-  </div>
-</section>
+    <button class="network airtel-choice"
+      onclick="selectNetwork('Airtel')">
+      AIRTEL
+    </button>
+  </section>
 
-<!-- SCREEN 2: BUNDLES -->
-<section id="bundles" class="screen">
-  <div class="panel">
-    <h2 id="networkTitle">DATA BUNDLES</h2>
-    <p class="subtitle">Choose your preferred bundle.</p>
-
+  <!-- BUNDLE MENU -->
+  <section id="bundles" class="panel hidden">
+    <h3 id="networkTitle">Choose a Bundle</h3>
     <div id="bundleList"></div>
 
-    <button class="back" onclick="goTo('home')">
-      ← BACK TO NETWORKS
+    <button class="back" onclick="goHome()">
+      ← BACK
     </button>
-  </div>
-</section>
+  </section>
 
-<!-- SCREEN 3: PHONE NUMBER -->
-<section id="details" class="screen">
-  <div class="panel">
-    <h2>Order Details</h2>
+  <!-- PHONE NUMBER -->
+  <section id="phoneScreen" class="panel hidden">
+    <h3>Enter Recipient Number</h3>
 
-    <p class="subtitle">
-      Enter the phone number receiving the data.
-    </p>
-
-    <div class="detail">
-      <strong>Network:</strong>
-      <span id="chosenNetwork"></span>
-    </div>
-
-    <div class="detail">
-      <strong>Bundle:</strong>
-      <span id="chosenBundle"></span>
-    </div>
-
-    <div class="detail">
-      <strong>Price:</strong>
-      <span id="chosenPrice"></span>
-    </div>
-
-    <label for="phone">Phone Number</label>
-    <input
+    <input id="phone"
       type="tel"
-      id="phone"
-      placeholder="e.g. 0771234567"
-      maxlength="10"
-    >
+      placeholder="e.g. 0771234567">
 
-    <button class="action" onclick="reviewOrder()">
+    <button class="primary" onclick="reviewOrder()">
       CONTINUE
     </button>
 
-    <button class="back" onclick="goTo('bundles')">
-      ← BACK TO BUNDLES
+    <button class="back" onclick="showBundles()">
+      ← BACK
     </button>
-  </div>
-</section>
+  </section>
 
-<!-- SCREEN 4: CONFIRMATION -->
-<section id="confirm" class="screen">
-  <div class="panel">
-    <h2>Confirm Your Order</h2>
+  <!-- ORDER CONFIRMATION -->
+  <section id="confirmScreen" class="panel hidden">
+    <h3>Confirm Your Order</h3>
 
-    <div class="detail">
-      <strong>Network:</strong>
-      <span id="confirmNetwork"></span>
-    </div>
+    <div class="details" id="orderDetails"></div>
 
-    <div class="detail">
-      <strong>Bundle:</strong>
-      <span id="confirmBundle"></span>
-    </div>
-
-    <div class="detail">
-      <strong>Phone:</strong>
-      <span id="confirmPhone"></span>
-    </div>
-
-    <div class="detail">
-      <strong>Total Price:</strong>
-      UGX <span id="confirmPrice"></span>
-    </div>
-
-    <button class="action" onclick="goTo('payment')">
-      PROCEED TO PAYMENT
+    <button class="primary" onclick="showPayment()">
+      CONFIRM ORDER
     </button>
 
-    <button class="back" onclick="goTo('details')">
-      ← BACK TO DETAILS
+    <button class="back" onclick="showPhone()">
+      ← BACK
     </button>
-  </div>
-</section>
+  </section>
 
-<!-- SCREEN 5: PAYMENT -->
-<section id="payment" class="screen">
-  <div class="panel">
-    <h2>Payment</h2>
+  <!-- PAYMENT -->
+  <section id="paymentScreen" class="panel hidden">
+    <h3>Payment</h3>
 
-    <p class="subtitle">
-      Your order details are ready.
+    <div class="details" id="paymentDetails"></div>
+
+    <p class="notice">
+      Mobile Money payment and automatic data delivery
+      are not connected yet. Please do not send money
+      manually. Payment will be enabled after the
+      payment provider and data API are connected.
     </p>
 
-    <div class="detail">
-      <strong>Amount:</strong>
-      UGX <span id="paymentPrice"></span>
-    </div>
-
-    <div class="notice">
-      Mobile Money payment is not connected yet.
-      We will activate secure payment after selecting
-      and connecting the API provider.
-      Do not send money manually using this page.
-    </div>
-
-    <button class="back" onclick="goTo('confirm')">
-      ← BACK TO CONFIRMATION
+    <button class="back" onclick="showConfirmation()">
+      ← BACK
     </button>
-
-    <button class="back" onclick="goTo('home')">
-      RETURN HOME
-    </button>
-  </div>
-</section>
+  </section>
 
 </main>
 
 <footer>
   © 2026 DARON ICE DATA & AIRTIME
-  <br>
-  Uganda
 </footer>
 
 <script>
@@ -376,99 +282,156 @@ const bundles = {
 
 let selectedNetwork = "";
 let selectedBundle = null;
-let customerPhone = "";
+let phoneNumber = "";
 
-function goTo(screenId) {
-  document.querySelectorAll(".screen").forEach(screen => {
-    screen.classList.remove("active");
+const screens = [
+  "home",
+  "bundles",
+  "phoneScreen",
+  "confirmScreen",
+  "paymentScreen"
+];
+
+function goTo(screen) {
+  screens.forEach(id => {
+    document.getElementById(id).classList.add("hidden");
   });
 
-  document.getElementById(screenId).classList.add("active");
-  window.scrollTo(0, 0);
+  document.getElementById(screen).classList.remove("hidden");
 }
 
-function showBundles(network) {
-  selectedNetwork = network;
+function setTheme(network) {
+  const header = document.getElementById("header");
 
+  if (network === "MTN") {
+    document.documentElement.style.setProperty(
+      "--theme", "#ffcc00"
+    );
+    document.documentElement.style.setProperty(
+      "--light", "#fff8d9"
+    );
+    document.documentElement.style.setProperty(
+      "--button-text", "#222"
+    );
+
+    header.style.background = "#ffcc00";
+    header.style.color = "#222";
+  } else {
+    document.documentElement.style.setProperty(
+      "--theme", "#e5232e"
+    );
+    document.documentElement.style.setProperty(
+      "--light", "#ffe5e7"
+    );
+    document.documentElement.style.setProperty(
+      "--button-text", "#ffffff"
+    );
+
+    header.style.background = "#e5232e";
+    header.style.color = "#ffffff";
+  }
+}
+
+function selectNetwork(network) {
+  selectedNetwork = network;
+  selectedBundle = null;
+
+  setTheme(network);
+  showBundles();
+}
+
+function showBundles() {
   document.getElementById("networkTitle").textContent =
-    network + " DATA BUNDLES";
+    selectedNetwork + " Data Bundles";
 
   const list = document.getElementById("bundleList");
   list.innerHTML = "";
 
-  bundles[network].forEach(bundle => {
-    const item = document.createElement("div");
-    item.className = "bundle";
-
-    const info = document.createElement("div");
+  bundles[selectedNetwork].forEach((bundle, index) => {
+    const button = document.createElement("button");
+    button.className = "bundle";
 
     const name = document.createElement("strong");
     name.textContent = bundle.name;
 
-    const validity = document.createElement("div");
-    validity.textContent = bundle.validity;
-    validity.style.color = "#64748b";
-    validity.style.fontSize = "13px";
+    const info = document.createElement("span");
+    info.textContent =
+      bundle.validity + " • UGX " +
+      bundle.price.toLocaleString();
 
-    const price = document.createElement("div");
-    price.textContent = "UGX " + bundle.price.toLocaleString();
+    button.appendChild(name);
+    button.appendChild(info);
 
-    info.append(name, validity, price);
+    button.onclick = () => chooseBundle(index);
 
-    const button = document.createElement("button");
-    button.textContent = "BUY";
-    button.onclick = () => chooseBundle(bundle);
-
-    item.append(info, button);
-    list.appendChild(item);
+    list.appendChild(button);
   });
 
   goTo("bundles");
 }
 
-function chooseBundle(bundle) {
-  selectedBundle = bundle;
+function chooseBundle(index) {
+  selectedBundle = bundles[selectedNetwork][index];
+  goTo("phoneScreen");
+}
 
-  document.getElementById("chosenNetwork").textContent =
-    selectedNetwork;
-
-  document.getElementById("chosenBundle").textContent =
-    bundle.name + " (" + bundle.validity + ")";
-
-  document.getElementById("chosenPrice").textContent =
-    "UGX " + bundle.price.toLocaleString();
-
-  document.getElementById("phone").value = "";
-
-  goTo("details");
+function showPhone() {
+  goTo("phoneScreen");
 }
 
 function reviewOrder() {
   const phone = document.getElementById("phone").value.trim();
 
-  if (!/^(0[0-9]{9}|\+256[0-9]{9})$/.test(phone)) {
-    alert("Enter a valid Ugandan phone number.");
+  const valid = /^(0\d{9}|\+256\d{9})$/.test(phone);
+
+  if (!valid) {
+    alert("Please enter a valid Ugandan phone number.");
     return;
   }
 
-  customerPhone = phone;
+  phoneNumber = phone;
 
-  document.getElementById("confirmNetwork").textContent =
-    selectedNetwork;
+  document.getElementById("orderDetails").innerHTML = `
+    <strong>Network:</strong> ${selectedNetwork}<br>
+    <strong>Bundle:</strong> ${selectedBundle.name}<br>
+    <strong>Validity:</strong> ${selectedBundle.validity}<br>
+    <strong>Phone:</strong> ${phoneNumber}<br>
+    <strong>Price:</strong> UGX ${selectedBundle.price.toLocaleString()}
+  `;
 
-  document.getElementById("confirmBundle").textContent =
-    selectedBundle.name + " (" + selectedBundle.validity + ")";
+  goTo("confirmScreen");
+}
 
-  document.getElementById("confirmPhone").textContent =
-    customerPhone;
+function showConfirmation() {
+  goTo("confirmScreen");
+}
 
-  document.getElementById("confirmPrice").textContent =
-    selectedBundle.price.toLocaleString();
+function showPayment() {
+  document.getElementById("paymentDetails").innerHTML = `
+    <strong>Network:</strong> ${selectedNetwork}<br>
+    <strong>Bundle:</strong> ${selectedBundle.name}<br>
+    <strong>Phone:</strong> ${phoneNumber}<br>
+    <strong>Amount:</strong> UGX ${selectedBundle.price.toLocaleString()}
+  `;
 
-  document.getElementById("paymentPrice").textContent =
-    selectedBundle.price.toLocaleString();
+  goTo("paymentScreen");
+}
 
-  goTo("confirm");
+function goHome() {
+  selectedNetwork = "";
+  selectedBundle = null;
+
+  document.documentElement.style.setProperty(
+    "--theme", "#0878d1"
+  );
+
+  document.getElementById("header").style.background =
+    "#0878d1";
+
+  document.getElementById("header").style.color =
+    "white";
+
+  goTo("home");
 }
 </script>
 
