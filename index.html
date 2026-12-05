@@ -1,96 +1,188 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DARON ICE | Data & Airtime</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: #f3f7fc;
-  color: #10233f;
+  background: #f0f5fc;
+  color: #17243a;
 }
+
 header {
-  text-align: center;
-  padding: 28px 15px;
+  background: linear-gradient(135deg, #0754a6, #1688e8);
   color: white;
-  background: linear-gradient(130deg,#05285f,#0756c9,#18a9e8);
+  text-align: center;
+  padding: 25px 15px;
 }
-.logo-frame {
-  width: 190px;
-  margin: auto;
-  padding: 6px;
+
+.logo {
+  width: 85px;
+  height: 85px;
+  object-fit: contain;
   border: 3px solid white;
-  border-radius: 16px;
-}
-.logo-frame img {
-  width: 100%;
-  display: block;
-  border-radius: 10px;
-}
-header h1 { margin-bottom: 5px; }
-.tagline { font-weight: bold; }
-main { width: 94%; max-width: 1100px; margin: 25px auto; }
-.intro {
-  background: white;
-  padding: 18px;
   border-radius: 15px;
-}
-h2 { color: #062b66; }
-.section-title { margin-top: 30px; }
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 15px;
-}
-.bundle {
   background: white;
-  padding: 17px;
-  border: 1px solid #dce8f6;
-  border-radius: 15px;
-  box-shadow: 0 4px 12px #0000000d;
+  padding: 4px;
 }
-.network {
-  display: inline-block;
-  background: #0756c9;
-  color: white;
-  padding: 6px 12px;
-  border-radius: 20px;
-  font-weight: bold;
+
+header h1 {
+  margin: 12px 0 5px;
+  letter-spacing: 2px;
 }
-.airtel .network { background: #e32636; }
-.validity { float: right; color: #63738a; }
-.amount {
-  font-size: 27px;
-  font-weight: bold;
-  color: #062b66;
-  margin: 18px 0;
+
+header p {
+  margin: 5px;
 }
-.buy {
-  display: block;
-  text-align: center;
-  background: #0756c9;
-  color: white;
-  text-decoration: none;
-  padding: 12px;
-  border-radius: 9px;
-  font-weight: bold;
-}
-.airtel .buy { background: #d91f32; }
-.notice {
-  background: #eaf4ff;
+
+main {
+  max-width: 500px;
+  margin: 25px auto;
   padding: 15px;
-  border-radius: 12px;
+}
+
+.screen {
+  display: none;
+}
+
+.screen.active {
+  display: block;
+}
+
+.panel {
+  background: white;
+  border-radius: 15px;
+  padding: 22px;
+  box-shadow: 0 4px 15px rgba(0,0,0,.07);
+}
+
+h2 {
+  text-align: center;
+  color: #0754a6;
+}
+
+.subtitle {
+  text-align: center;
+  color: #64748b;
+}
+
+.networks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
   margin-top: 25px;
 }
+
+.network {
+  border: none;
+  border-radius: 12px;
+  padding: 25px 10px;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.mtn {
+  background: #ffdf00;
+  color: #222;
+}
+
+.airtel {
+  background: #e5252a;
+  color: white;
+}
+
+.bundle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background: white;
+  border: 1px solid #dce5f0;
+  border-radius: 10px;
+  padding: 14px;
+  margin: 10px 0;
+}
+
+.bundle button {
+  background: #0866c5;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 10px 15px;
+  cursor: pointer;
+}
+
+label {
+  display: block;
+  margin-top: 18px;
+  font-weight: bold;
+}
+
+input, select {
+  width: 100%;
+  padding: 14px;
+  margin-top: 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.action {
+  width: 100%;
+  padding: 14px;
+  margin-top: 18px;
+  background: #0866c5;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.back {
+  width: 100%;
+  padding: 13px;
+  margin-top: 12px;
+  background: #e8f1fc;
+  color: #0754a6;
+  border: none;
+  border-radius: 9px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.detail {
+  padding: 12px 0;
+  border-bottom: 1px solid #e5eaf0;
+}
+
+.notice {
+  background: #fff5d8;
+  color: #76520a;
+  padding: 13px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-top: 15px;
+}
+
 footer {
   text-align: center;
-  padding: 22px;
-  background: #062b66;
-  color: white;
+  color: #64748b;
+  padding: 25px;
+  font-size: 13px;
 }
 </style>
 </head>
@@ -98,155 +190,288 @@ footer {
 <body>
 
 <header>
-  <div class="logo-frame">
-    <img src="https://i.postimg.cc/v4VGj6km/file-000000005dd482118f7f9df5e8787ccd.jpg"
-    alt="DARON ICE Logo">
-  </div>
+  <img class="logo"
+  src="https://i.postimg.cc/v4VGj6km/file-000000005dd482118f7f9df5e8787ccd.jpg"
+  alt="DARON ICE logo">
+
   <h1>DARON ICE</h1>
-  <p>DATA &amp; AIRTIME</p>
-  <p class="tagline">Fast • Safe • Reliable</p>
+  <p>DATA & AIRTIME</p>
+  <p>Fast • Safe • Reliable</p>
 </header>
 
 <main>
-<div class="intro">
-  <h2>Welcome to DARON ICE</h2>
-  <p>Choose your network, select a data bundle and tap Buy Now to order.</p>
-</div>
 
-<h2 class="section-title">MTN DATA BUNDLES</h2>
-<div class="grid">
+<!-- SCREEN 1: NETWORK -->
+<section id="home" class="screen active">
+  <div class="panel">
+    <h2>Welcome!</h2>
+    <p class="subtitle">Choose your network to continue.</p>
 
-<div class="bundle">
-<span class="network">MTN</span>
-<span class="validity">Daily</span>
-<div class="amount">1 GB</div>
-<p>UGX 900</p>
-<a class="buy" href="https://t.me/FastDataUG_bot">Buy Now</a>
-</div>
+    <div class="networks">
+      <button class="network mtn"
+      onclick="showBundles('MTN')">
+        MTN
+      </button>
 
-<div class="bundle">
-<span class="network">MTN</span>
-<span class="validity">Daily</span>
-<div class="amount">2.5 GB</div>
-<p>UGX 2,300</p>
-<a class="buy" href="https://t.me/FastDataUG_bot">Buy Now</a>
-</div>
+      <button class="network airtel"
+      onclick="showBundles('Airtel')">
+        AIRTEL
+      </button>
+    </div>
+  </div>
+</section>
 
-<div class="bundle">
-<span class="network">MTN</span>
-<span class="validity">Daily</span>
-<div class="amount">5 GB</div>
-<p>UGX 5,500</p>
-<a class="buy" href="https://t.me/FastDataUG_bot">Buy Now</a>
-</div>
+<!-- SCREEN 2: BUNDLES -->
+<section id="bundles" class="screen">
+  <div class="panel">
+    <h2 id="networkTitle">DATA BUNDLES</h2>
+    <p class="subtitle">Choose your preferred bundle.</p>
 
-<div class="bundle">
-<span class="network">MTN</span>
-<span class="validity">Weekly</span>
-<div class="amount">10 GB</div>
-<p>UGX 9,500</p>
-<a class="buy" href="https://t.me/FastDataUG_bot">Buy Now</a>
-</div>
+    <div id="bundleList"></div>
 
-<div class="bundle">
-<span class="network">MTN</span>
-<span class="validity">30 Days</span>
-<div class="amount">20 GB</div>
-<p>UGX 26,500</p>
-<a class="buy" href="https://t.me/FastDataUG_bot">Buy Now</a>
-</div>
+    <button class="back" onclick="goTo('home')">
+      ← BACK TO NETWORKS
+    </button>
+  </div>
+</section>
 
-<div class="bundle">
-<span class="network">MTN</span>
-<span class="validity">30 Days</span>
-<div class="amount">100 GB</div>
-<p>UGX 96,000</p>
-<a class="buy" href="https://t.me/FastDataUG_bot">Buy Now</a>
-</div>
+<!-- SCREEN 3: PHONE NUMBER -->
+<section id="details" class="screen">
+  <div class="panel">
+    <h2>Order Details</h2>
 
-</div>
+    <p class="subtitle">
+      Enter the phone number receiving the data.
+    </p>
 
-<h2 class="section-title">AIRTEL DATA BUNDLES</h2>
-<div class="grid">
+    <div class="detail">
+      <strong>Network:</strong>
+      <span id="chosenNetwork"></span>
+    </div>
 
-<div class="bundle airtel">
-<span class="network">AIRTEL</span>
-<span class="validity">Daily</span>
-<div class="amount">500 MB</div>
-<p>UGX 1,900</p>
-<a class="buy" href="https://t.me/FastDataUG_bot">Buy Now</a>
-</div>
+    <div class="detail">
+      <strong>Bundle:</strong>
+      <span id="chosenBundle"></span>
+    </div>
 
-<div class="bundle airtel">
-<span class="network">AIRTEL</span>
-<span class="validity">Daily</span>
-<div class="amount">1.5 GB</div>
-<p>UGX 2,800</p>
-<a class="buy" href="https://t.me/FastDataUG_bot">Buy Now</a>
-</div>
+    <div class="detail">
+      <strong>Price:</strong>
+      <span id="chosenPrice"></span>
+    </div>
 
-<div class="bundle airtel">
-<span class="network">AIRTEL</span>
-<span class="validity">Weekly</span>
-<div class="amount">5 GB</div>
-<p>UGX 5,500</p>
-<a class="buy" href="https://t.me/FastDataUG_bot">Buy Now</a>
-</div>
+    <label for="phone">Phone Number</label>
+    <input
+      type="tel"
+      id="phone"
+      placeholder="e.g. 0771234567"
+      maxlength="10"
+    >
 
-<div class="bundle airtel">
-<span class="network">AIRTEL</span>
-<span class="validity">Weekly</span>
-<div class="amount">10 GB</div>
-<p>UGX 9,500</p>
-<a class="buy" href="https://t.me/FastDataUG_bot">Buy Now</a>
-</div>
+    <button class="action" onclick="reviewOrder()">
+      CONTINUE
+    </button>
 
-<div class="bundle airtel">
-<span class="network">AIRTEL</span>
-<span class="validity">30 Days</span>
-<div class="amount">2 GB</div>
-<p>UGX 6,000</p>
-<a class="buy" href="https://t.me/FastDataUG_bot">Buy Now</a>
-</div>
+    <button class="back" onclick="goTo('bundles')">
+      ← BACK TO BUNDLES
+    </button>
+  </div>
+</section>
 
-<div class="bundle airtel">
-<span class="network">AIRTEL</span>
-<span class="validity">30 Days</span>
-<div class="amount">5 GB</div>
-<p>UGX 14,500</p>
-<a class="buy" href="https://t.me/FastDataUG_bot">Buy Now</a>
-</div>
+<!-- SCREEN 4: CONFIRMATION -->
+<section id="confirm" class="screen">
+  <div class="panel">
+    <h2>Confirm Your Order</h2>
 
-<div class="bundle airtel">
-<span class="network">AIRTEL</span>
-<span class="validity">30 Days</span>
-<div class="amount">10 GB</div>
-<p>UGX 24,000</p>
-<a class="buy" href="https://t.me/FastDataUG_bot">Buy Now</a>
-</div>
+    <div class="detail">
+      <strong>Network:</strong>
+      <span id="confirmNetwork"></span>
+    </div>
 
-<div class="bundle airtel">
-<span class="network">AIRTEL</span>
-<span class="validity">30 Days</span>
-<div class="amount">20 GB</div>
-<p>UGX 36,000</p>
-<a class="buy" href="https://t.me/FastDataUG_bot">Buy Now</a>
-</div>
+    <div class="detail">
+      <strong>Bundle:</strong>
+      <span id="confirmBundle"></span>
+    </div>
 
-</div>
+    <div class="detail">
+      <strong>Phone:</strong>
+      <span id="confirmPhone"></span>
+    </div>
 
-<div class="notice">
-<strong>How to order:</strong>
-Select a bundle and tap Buy Now to contact us on Telegram.
-Automatic payments and data delivery will be added later.
-</div>
+    <div class="detail">
+      <strong>Total Price:</strong>
+      UGX <span id="confirmPrice"></span>
+    </div>
+
+    <button class="action" onclick="goTo('payment')">
+      PROCEED TO PAYMENT
+    </button>
+
+    <button class="back" onclick="goTo('details')">
+      ← BACK TO DETAILS
+    </button>
+  </div>
+</section>
+
+<!-- SCREEN 5: PAYMENT -->
+<section id="payment" class="screen">
+  <div class="panel">
+    <h2>Payment</h2>
+
+    <p class="subtitle">
+      Your order details are ready.
+    </p>
+
+    <div class="detail">
+      <strong>Amount:</strong>
+      UGX <span id="paymentPrice"></span>
+    </div>
+
+    <div class="notice">
+      Mobile Money payment is not connected yet.
+      We will activate secure payment after selecting
+      and connecting the API provider.
+      Do not send money manually using this page.
+    </div>
+
+    <button class="back" onclick="goTo('confirm')">
+      ← BACK TO CONFIRMATION
+    </button>
+
+    <button class="back" onclick="goTo('home')">
+      RETURN HOME
+    </button>
+  </div>
+</section>
+
 </main>
 
 <footer>
-<strong>DARON ICE DATA &amp; AIRTIME</strong>
-<p>Fast • Safe • Reliable</p>
+  © 2026 DARON ICE DATA & AIRTIME
+  <br>
+  Uganda
 </footer>
 
+<script>
+const bundles = {
+  MTN: [
+    {name:"1 GB", validity:"Daily", price:900},
+    {name:"2.5 GB", validity:"Daily", price:2300},
+    {name:"5 GB", validity:"Daily", price:5500},
+    {name:"10 GB", validity:"Weekly", price:9500},
+    {name:"20 GB", validity:"30 Days", price:26500},
+    {name:"100 GB", validity:"30 Days", price:96000}
+  ],
+
+  Airtel: [
+    {name:"500 MB", validity:"Daily", price:1900},
+    {name:"1.5 GB", validity:"Daily", price:2800},
+    {name:"5 GB", validity:"Weekly", price:5500},
+    {name:"10 GB", validity:"Weekly", price:9500},
+    {name:"2 GB", validity:"30 Days", price:6000},
+    {name:"5 GB", validity:"30 Days", price:14500},
+    {name:"10 GB", validity:"30 Days", price:24000},
+    {name:"20 GB", validity:"30 Days", price:36000}
+  ]
+};
+
+let selectedNetwork = "";
+let selectedBundle = null;
+let customerPhone = "";
+
+function goTo(screenId) {
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
+  });
+
+  document.getElementById(screenId).classList.add("active");
+  window.scrollTo(0, 0);
+}
+
+function showBundles(network) {
+  selectedNetwork = network;
+
+  document.getElementById("networkTitle").textContent =
+    network + " DATA BUNDLES";
+
+  const list = document.getElementById("bundleList");
+  list.innerHTML = "";
+
+  bundles[network].forEach(bundle => {
+    const item = document.createElement("div");
+    item.className = "bundle";
+
+    const info = document.createElement("div");
+
+    const name = document.createElement("strong");
+    name.textContent = bundle.name;
+
+    const validity = document.createElement("div");
+    validity.textContent = bundle.validity;
+    validity.style.color = "#64748b";
+    validity.style.fontSize = "13px";
+
+    const price = document.createElement("div");
+    price.textContent = "UGX " + bundle.price.toLocaleString();
+
+    info.append(name, validity, price);
+
+    const button = document.createElement("button");
+    button.textContent = "BUY";
+    button.onclick = () => chooseBundle(bundle);
+
+    item.append(info, button);
+    list.appendChild(item);
+  });
+
+  goTo("bundles");
+}
+
+function chooseBundle(bundle) {
+  selectedBundle = bundle;
+
+  document.getElementById("chosenNetwork").textContent =
+    selectedNetwork;
+
+  document.getElementById("chosenBundle").textContent =
+    bundle.name + " (" + bundle.validity + ")";
+
+  document.getElementById("chosenPrice").textContent =
+    "UGX " + bundle.price.toLocaleString();
+
+  document.getElementById("phone").value = "";
+
+  goTo("details");
+}
+
+function reviewOrder() {
+  const phone = document.getElementById("phone").value.trim();
+
+  if (!/^(0[0-9]{9}|\+256[0-9]{9})$/.test(phone)) {
+    alert("Enter a valid Ugandan phone number.");
+    return;
+  }
+
+  customerPhone = phone;
+
+  document.getElementById("confirmNetwork").textContent =
+    selectedNetwork;
+
+  document.getElementById("confirmBundle").textContent =
+    selectedBundle.name + " (" + selectedBundle.validity + ")";
+
+  document.getElementById("confirmPhone").textContent =
+    customerPhone;
+
+  document.getElementById("confirmPrice").textContent =
+    selectedBundle.price.toLocaleString();
+
+  document.getElementById("paymentPrice").textContent =
+    selectedBundle.price.toLocaleString();
+
+  goTo("confirm");
+}
+</script>
+
 </body>
-</html>,
+</html>
 <!-- Website update -->
