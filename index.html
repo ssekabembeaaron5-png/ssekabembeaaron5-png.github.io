@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -30,6 +31,8 @@
             width: 150px;
             margin-bottom: 15px;
             border-radius: 10px;
+            /* If the logo is too big, this keeps it neat */
+            object-fit: contain; 
         }
         h1 { margin: 0 0 5px 0; color: #001f3f; font-size: 24px; }
         p.subtitle { margin: 0 0 20px 0; color: #666; font-size: 14px; }
@@ -61,7 +64,7 @@
 <body>
 
     <div class="container">
-        <!-- YOUR DARON ICE LOGO IS RIGHT HERE -->
+        <!-- DARON ICE LOGO -->
         <img src="https://i.postimg.cc/v4VGj6km/file-000000005dd482118f7f9df5e8787ccd.jpg" alt="Daron Ice Logo" class="logo">
         
         <h1>DARON ICE DATA</h1>
@@ -73,19 +76,15 @@
 
             <label for="bundle">Select Data Bundle</label>
             <select id="bundle" required>
-                <option value="">-- Choose an option --</option>
-                <optgroup label="MTN Data">
-                    <option value="MTN 1GB - 900">1GB Daily - 900 UGX</option>
-                    <option value="MTN 2.5GB - 2300">2.5GB Daily - 2,300 UGX</option>
-                    <option value="MTN 5GB - 5500">5GB Daily - 5,500 UGX</option>
-                    <option value="MTN 10GB - 9500">10GB Weekly - 9,500 UGX</option>
-                </optgroup>
-                <optgroup label="Airtel Data">
-                    <option value="Airtel 500MB - 1900">500MB Daily - 1,900 UGX</option>
-                    <option value="Airtel 1.5GB - 2800">1.5GB Daily - 2,800 UGX</option>
-                    <option value="Airtel 5GB - 5500">5GB Weekly - 5,500 UGX</option>
-                    <option value="Airtel 10GB - 9500">10GB Weekly - 9,500 UGX</option>
-                </optgroup>
+                <option value="">-- Choose a Bundle --</option>
+                <option value="MTN 1GB - 900">MTN 1GB (Daily) - 900 UGX</option>
+                <option value="MTN 2.5GB - 2300">MTN 2.5GB (Daily) - 2,300 UGX</option>
+                <option value="MTN 5GB - 5500">MTN 5GB (Daily) - 5,500 UGX</option>
+                <option value="MTN 10GB - 9500">MTN 10GB (Weekly) - 9,500 UGX</option>
+                <option value="Airtel 500MB - 1900">Airtel 500MB (Daily) - 1,900 UGX</option>
+                <option value="Airtel 1.5GB - 2800">Airtel 1.5GB (Daily) - 2,800 UGX</option>
+                <option value="Airtel 5GB - 5500">Airtel 5GB (Weekly) - 5,500 UGX</option>
+                <option value="Airtel 10GB - 9500">Airtel 10GB (Weekly) - 9,500 UGX</option>
             </select>
 
             <button type="submit">Buy Now</button>
