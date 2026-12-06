@@ -1,438 +1,461 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DARON ICE | Data & Airtime</title>
+<title>DARON ICE DATA & AIRTIME</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#0755a5;
+ color:white;
 }
 
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f3f6fb;
-  color: #222;
+header{
+ text-align:center;
+ padding:20px 12px;
 }
 
-header {
-  background: #0878d1;
-  color: white;
-  padding: 18px;
-  text-align: center;
+.logo{
+ width:130px;
+ height:130px;
+ object-fit:contain;
+ border-radius:12px;
+ background:white;
 }
 
-.logo {
-  width: 95px;
-  height: 95px;
-  object-fit: contain;
-  background: white;
-  border-radius: 12px;
-  padding: 5px;
+.brand-name{
+ font-size:23px;
+ font-weight:bold;
+ letter-spacing:2px;
+ margin:10px 0 5px;
 }
 
-header h2 {
-  margin: 8px 0 3px;
+.tagline{font-size:13px}
+
+.container{
+ max-width:520px;
+ margin:auto;
+ padding:15px;
 }
 
-header p {
-  margin: 4px;
+.panel{
+ background:white;
+ color:#111;
+ border-radius:15px;
+ padding:18px;
+ margin:12px 0;
 }
 
-main {
-  max-width: 500px;
-  margin: 20px auto;
-  padding: 15px;
+h2{text-align:center}
+
+.networks{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
 }
 
-.panel {
-  background: white;
-  padding: 20px;
-  border-radius: 14px;
-  box-shadow: 0 3px 12px #00000012;
+button{
+ border:0;
+ border-radius:10px;
+ padding:14px;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
 }
 
-h3 {
-  text-align: center;
+.network{min-height:90px}
+
+.mtn{
+ background:#ffdf00;
+ color:#111;
 }
 
-.network {
-  width: 100%;
-  padding: 22px;
-  border: none;
-  border-radius: 12px;
-  margin: 10px 0;
-  font-size: 20px;
-  font-weight: bold;
-  cursor: pointer;
+.airtel{
+ background:#e32636;
+ color:white;
 }
 
-.mtn-choice {
-  background: #ffcc00;
-  color: #222;
+.bundle{
+ width:100%;
+ background:white;
+ color:#111;
+ border:1px solid #ddd;
+ text-align:left;
+ margin:6px 0;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
 }
 
-.airtel-choice {
-  background: #e5232e;
-  color: white;
+.bundle small{
+ display:block;
+ color:#555;
+ font-weight:normal;
+ margin-top:5px;
 }
 
-.bundle {
-  width: 100%;
-  background: white;
-  border: 2px solid var(--theme);
-  border-radius: 10px;
-  padding: 15px;
-  margin: 8px 0;
-  text-align: left;
-  font-size: 16px;
-  cursor: pointer;
+.price{
+ font-weight:bold;
+ white-space:nowrap;
 }
 
-.bundle strong {
-  display: block;
-  margin-bottom: 5px;
+.primary{
+ background:#0755a5;
+ color:white;
+ width:100%;
+ margin-top:12px;
 }
 
-.bundle:hover {
-  background: var(--light);
+.back{
+ background:#333;
+ color:white;
+ width:100%;
+ margin-top:10px;
 }
 
-.primary {
-  width: 100%;
-  padding: 14px;
-  border: none;
-  border-radius: 9px;
-  background: var(--theme);
-  color: var(--button-text);
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-  margin-top: 12px;
+input{
+ width:100%;
+ padding:14px;
+ border:1px solid #bbb;
+ border-radius:9px;
+ font-size:16px;
+ margin:9px 0;
 }
 
-.back {
-  width: 100%;
-  padding: 12px;
-  margin-top: 10px;
-  border: 1px solid #888;
-  background: white;
-  border-radius: 9px;
-  cursor: pointer;
-  font-size: 15px;
+.note{
+ font-size:13px;
+ line-height:1.5;
+ color:#555;
 }
 
-input {
-  width: 100%;
-  padding: 14px;
-  border: 1px solid #aaa;
-  border-radius: 8px;
-  font-size: 16px;
-  margin: 10px 0;
+.warning{
+ background:#fff4d5;
+ color:#6a4800;
+ padding:12px;
+ border-radius:9px;
+ font-size:13px;
+ line-height:1.5;
 }
 
-.details {
-  background: var(--light);
-  padding: 14px;
-  border-radius: 10px;
-  line-height: 1.9;
+.hidden{display:none}
+
+footer{
+ text-align:center;
+ padding:22px;
+ font-size:12px;
 }
 
-.notice {
-  background: #fff3cd;
-  padding: 12px;
-  border-radius: 8px;
-  font-size: 14px;
-  line-height: 1.5;
+body.mtnTheme{
+ background:#f4d400;
+ color:#111;
 }
 
-.hidden {
-  display: none;
+body.airtelTheme{
+ background:#d71935;
+ color:white;
 }
 
-footer {
-  text-align: center;
-  padding: 20px;
-  color: #666;
-  font-size: 13px;
+body.mtnTheme .primary{
+ background:#222;
+}
+
+body.airtelTheme .primary{
+ background:#a50016;
+}
+
+.status{
+ font-size:13px;
+ color:#555;
+ text-align:center;
 }
 </style>
 </head>
 
 <body>
 
-<header id="header">
-  <img class="logo"
+<header>
+ <img
+  class="logo"
   src="https://i.postimg.cc/v4VGj6km/file-000000005dd482118f7f9df5e8787ccd.jpg"
-  alt="DARON ICE Logo">
-
-  <h2>DARON ICE</h2>
-  <p>DATA & AIRTIME</p>
+  alt="DARON ICE Logo"
+ >
+ <div class="brand-name">DARON ICE</div>
+ <div class="tagline">DATA & AIRTIME | UGANDA</div>
 </header>
 
-<main>
+<div class="container">
 
-  <!-- NETWORK SELECTION -->
-  <section id="home" class="panel">
-    <h3>Choose Your Network</h3>
+<section id="home" class="panel">
+ <h2>Choose Your Network</h2>
+ <p style="text-align:center">
+  Select a network to view available bundles.
+ </p>
 
-    <button class="network mtn-choice"
-      onclick="selectNetwork('MTN')">
-      MTN
-    </button>
+ <div class="networks">
+  <button class="network mtn"
+   onclick="chooseNetwork('mtn')">MTN</button>
 
-    <button class="network airtel-choice"
-      onclick="selectNetwork('Airtel')">
-      AIRTEL
-    </button>
-  </section>
+  <button class="network airtel"
+   onclick="chooseNetwork('airtel')">AIRTEL</button>
+ </div>
+</section>
 
-  <!-- BUNDLE MENU -->
-  <section id="bundles" class="panel hidden">
-    <h3 id="networkTitle">Choose a Bundle</h3>
-    <div id="bundleList"></div>
+<section id="menu" class="panel hidden">
+ <h2 id="networkTitle">Choose a bundle</h2>
+ <p class="note">Select your preferred data bundle.</p>
 
-    <button class="back" onclick="goHome()">
-      ← BACK
-    </button>
-  </section>
+ <div id="bundleList"></div>
 
-  <!-- PHONE NUMBER -->
-  <section id="phoneScreen" class="panel hidden">
-    <h3>Enter Recipient Number</h3>
+ <button class="back" onclick="goHome()">
+  ← Back to networks
+ </button>
+</section>
 
-    <input id="phone"
-      type="tel"
-      placeholder="e.g. 0771234567">
+<section id="details" class="panel hidden">
+ <h2>Enter Recipient Number</h2>
 
-    <button class="primary" onclick="reviewOrder()">
-      CONTINUE
-    </button>
+ <p id="selectedBundle"></p>
 
-    <button class="back" onclick="showBundles()">
-      ← BACK
-    </button>
-  </section>
+ <label for="phone">Ugandan phone number</label>
 
-  <!-- ORDER CONFIRMATION -->
-  <section id="confirmScreen" class="panel hidden">
-    <h3>Confirm Your Order</h3>
+ <input id="phone" type="tel"
+  placeholder="e.g. 0771234567">
 
-    <div class="details" id="orderDetails"></div>
+ <button class="primary" onclick="confirmOrder()">
+  Continue
+ </button>
 
-    <button class="primary" onclick="showPayment()">
-      CONFIRM ORDER
-    </button>
+ <button class="back" onclick="showMenu()">
+  ← Back to bundles
+ </button>
+</section>
 
-    <button class="back" onclick="showPhone()">
-      ← BACK
-    </button>
-  </section>
+<section id="confirmation" class="panel hidden">
+ <h2>Confirm Your Order</h2>
 
-  <!-- PAYMENT -->
-  <section id="paymentScreen" class="panel hidden">
-    <h3>Payment</h3>
+ <div id="orderSummary"></div>
 
-    <div class="details" id="paymentDetails"></div>
+ <div class="warning">
+  DEMO MODE: Payments and automatic data delivery
+  are not connected yet. Do not send money using
+  this demonstration website.
+ </div>
 
-    <p class="notice">
-      Mobile Money payment and automatic data delivery
-      are not connected yet. Please do not send money
-      manually. Payment will be enabled after the
-      payment provider and data API are connected.
-    </p>
+ <button class="primary" onclick="demoMessage()">
+  Place Demo Order
+ </button>
 
-    <button class="back" onclick="showConfirmation()">
-      ← BACK
-    </button>
-  </section>
+ <button class="back" onclick="showDetails()">
+  ← Back
+ </button>
+</section>
 
-</main>
+<section id="message" class="panel hidden">
+ <h2>Demo Order</h2>
+
+ <p style="text-align:center">
+  Your order details have been checked successfully.
+ </p>
+
+ <p class="status">
+  No payment was collected and no data bundle was sent.
+ </p>
+
+ <button class="primary" onclick="goHome()">
+  Return Home
+ </button>
+</section>
+
+</div>
 
 <footer>
-  © 2026 DARON ICE DATA & AIRTIME
+ DARON ICE DATA & AIRTIME<br>
+ Customer support details coming soon.
 </footer>
 
 <script>
-const bundles = {
-  MTN: [
-    {name:"1 GB", validity:"Daily", price:900},
-    {name:"2.5 GB", validity:"Daily", price:2300},
-    {name:"5 GB", validity:"Daily", price:5500},
-    {name:"10 GB", validity:"Weekly", price:9500},
-    {name:"20 GB", validity:"30 Days", price:26500},
-    {name:"100 GB", validity:"30 Days", price:96000}
-  ],
 
-  Airtel: [
-    {name:"500 MB", validity:"Daily", price:1900},
-    {name:"1.5 GB", validity:"Daily", price:2800},
-    {name:"5 GB", validity:"Weekly", price:5500},
-    {name:"10 GB", validity:"Weekly", price:9500},
-    {name:"2 GB", validity:"30 Days", price:6000},
-    {name:"5 GB", validity:"30 Days", price:14500},
-    {name:"10 GB", validity:"30 Days", price:24000},
-    {name:"20 GB", validity:"30 Days", price:36000}
-  ]
+const bundles = {
+
+ mtn:[
+  {name:"30 MB",valid:"Daily",price:null},
+  {name:"70 MB",valid:"Daily",price:null},
+  {name:"165 MB",valid:"Daily",price:null},
+  {name:"500 MB",valid:"Daily",price:null},
+  {name:"1 GB",valid:"Daily",price:900},
+  {name:"2.5 GB",valid:"Daily",price:2300},
+  {name:"5 GB",valid:"Daily",price:5500},
+  {name:"10 GB",valid:"Weekly",price:9500},
+  {name:"20 GB",valid:"30 Days",price:26500},
+  {name:"100 GB",valid:"30 Days",price:96000}
+ ],
+
+ airtel:[
+  {name:"30 MB",valid:"Daily",price:null},
+  {name:"70 MB",valid:"Daily",price:null},
+  {name:"170 MB",valid:"Daily",price:null},
+  {name:"500 MB",valid:"Daily",price:1900},
+  {name:"1.5 GB",valid:"Daily",price:1500},
+  {name:"5 GB",valid:"Weekly",price:5500},
+  {name:"10 GB",valid:"Weekly",price:9500},
+  {name:"5 GB",valid:"30 Days",price:14500},
+  {name:"10 GB",valid:"30 Days",price:24000},
+  {name:"20 GB",valid:"30 Days",price:36000}
+ ]
+
 };
 
-let selectedNetwork = "";
-let selectedBundle = null;
-let phoneNumber = "";
+let network="";
+let selected=null;
 
-const screens = [
-  "home",
-  "bundles",
-  "phoneScreen",
-  "confirmScreen",
-  "paymentScreen"
-];
+function show(id){
+ ["home","menu","details","confirmation","message"]
+ .forEach(x=>{
+  document.getElementById(x).classList.toggle("hidden",x!==id);
+ });
 
-function goTo(screen) {
-  screens.forEach(id => {
-    document.getElementById(id).classList.add("hidden");
-  });
-
-  document.getElementById(screen).classList.remove("hidden");
+ window.scrollTo(0,0);
 }
 
-function setTheme(network) {
-  const header = document.getElementById("header");
+function chooseNetwork(n){
+ network=n;
 
-  if (network === "MTN") {
-    document.documentElement.style.setProperty(
-      "--theme", "#ffcc00"
-    );
-    document.documentElement.style.setProperty(
-      "--light", "#fff8d9"
-    );
-    document.documentElement.style.setProperty(
-      "--button-text", "#222"
-    );
+ document.body.className=n+"Theme";
 
-    header.style.background = "#ffcc00";
-    header.style.color = "#222";
-  } else {
-    document.documentElement.style.setProperty(
-      "--theme", "#e5232e"
-    );
-    document.documentElement.style.setProperty(
-      "--light", "#ffe5e7"
-    );
-    document.documentElement.style.setProperty(
-      "--button-text", "#ffffff"
-    );
+ document.getElementById("networkTitle").textContent=
+ n==="mtn"?"MTN DATA BUNDLES":"AIRTEL DATA BUNDLES";
 
-    header.style.background = "#e5232e";
-    header.style.color = "#ffffff";
-  }
+ renderBundles();
+ show("menu");
 }
 
-function selectNetwork(network) {
-  selectedNetwork = network;
-  selectedBundle = null;
+function renderBundles(){
 
-  setTheme(network);
-  showBundles();
-}
+ const list=document.getElementById("bundleList");
+ list.innerHTML="";
 
-function showBundles() {
-  document.getElementById("networkTitle").textContent =
-    selectedNetwork + " Data Bundles";
+ bundles[network].forEach(b=>{
 
-  const list = document.getElementById("bundleList");
-  list.innerHTML = "";
+  const button=document.createElement("button");
+  button.className="bundle";
 
-  bundles[selectedNetwork].forEach((bundle, index) => {
-    const button = document.createElement("button");
-    button.className = "bundle";
+  const info=document.createElement("span");
 
-    const name = document.createElement("strong");
-    name.textContent = bundle.name;
+  const name=document.createElement("strong");
+  name.textContent=b.name;
 
-    const info = document.createElement("span");
-    info.textContent =
-      bundle.validity + " • UGX " +
-      bundle.price.toLocaleString();
+  const validity=document.createElement("small");
+  validity.textContent=b.valid;
 
-    button.appendChild(name);
-    button.appendChild(info);
+  info.append(name,validity);
 
-    button.onclick = () => chooseBundle(index);
+  const price=document.createElement("span");
+  price.className="price";
 
-    list.appendChild(button);
-  });
+  price.textContent=
+   b.price===null
+   ?"Price pending"
+   :"UGX "+b.price.toLocaleString();
 
-  goTo("bundles");
-}
+  button.append(info,price);
 
-function chooseBundle(index) {
-  selectedBundle = bundles[selectedNetwork][index];
-  goTo("phoneScreen");
-}
-
-function showPhone() {
-  goTo("phoneScreen");
-}
-
-function reviewOrder() {
-  const phone = document.getElementById("phone").value.trim();
-
-  const valid = /^(0\d{9}|\+256\d{9})$/.test(phone);
-
-  if (!valid) {
-    alert("Please enter a valid Ugandan phone number.");
-    return;
+  if(b.price===null){
+   button.disabled=true;
+   button.style.opacity="0.65";
+  }else{
+   button.onclick=()=>selectBundle(b);
   }
 
-  phoneNumber = phone;
+  list.appendChild(button);
 
-  document.getElementById("orderDetails").innerHTML = `
-    <strong>Network:</strong> ${selectedNetwork}<br>
-    <strong>Bundle:</strong> ${selectedBundle.name}<br>
-    <strong>Validity:</strong> ${selectedBundle.validity}<br>
-    <strong>Phone:</strong> ${phoneNumber}<br>
-    <strong>Price:</strong> UGX ${selectedBundle.price.toLocaleString()}
-  `;
-
-  goTo("confirmScreen");
+ });
 }
 
-function showConfirmation() {
-  goTo("confirmScreen");
+function selectBundle(b){
+
+ selected=b;
+
+ document.getElementById("selectedBundle").textContent=
+ network.toUpperCase()+" | "+b.name+" | "+
+ b.valid+" | UGX "+b.price.toLocaleString();
+
+ document.getElementById("phone").value="";
+
+ show("details");
 }
 
-function showPayment() {
-  document.getElementById("paymentDetails").innerHTML = `
-    <strong>Network:</strong> ${selectedNetwork}<br>
-    <strong>Bundle:</strong> ${selectedBundle.name}<br>
-    <strong>Phone:</strong> ${phoneNumber}<br>
-    <strong>Amount:</strong> UGX ${selectedBundle.price.toLocaleString()}
-  `;
+function confirmOrder(){
 
-  goTo("paymentScreen");
+ const phone=document.getElementById("phone")
+ .value.trim().replace(/\s|-/g,"");
+
+ const normal=phone.startsWith("+256")
+ ?"0"+phone.slice(4):
+ phone.startsWith("256")
+ ?"0"+phone.slice(3):
+ phone;
+
+ if(!/^0[37][0-9]{8}$/.test(normal)){
+  alert("Please enter a valid Ugandan phone number.");
+  return;
+ }
+
+ const summary=document.getElementById("orderSummary");
+ summary.innerHTML="";
+
+ const lines=[
+  ["Network",network.toUpperCase()],
+  ["Bundle",selected.name],
+  ["Validity",selected.valid],
+  ["Phone number",normal],
+  ["Price","UGX "+selected.price.toLocaleString()]
+ ];
+
+ lines.forEach(([label,value])=>{
+
+  const p=document.createElement("p");
+  const strong=document.createElement("strong");
+
+  strong.textContent=label+": ";
+
+  p.append(strong,document.createTextNode(value));
+  summary.appendChild(p);
+
+ });
+
+ show("confirmation");
 }
 
-function goHome() {
-  selectedNetwork = "";
-  selectedBundle = null;
-
-  document.documentElement.style.setProperty(
-    "--theme", "#0878d1"
-  );
-
-  document.getElementById("header").style.background =
-    "#0878d1";
-
-  document.getElementById("header").style.color =
-    "white";
-
-  goTo("home");
+function demoMessage(){
+ show("message");
 }
+
+function showMenu(){
+ renderBundles();
+ show("menu");
+}
+
+function showDetails(){
+ show("details");
+}
+
+function goHome(){
+
+ network="";
+ selected=null;
+
+ document.body.className="";
+
+ show("home");
+}
+
 </script>
 
 </body>
