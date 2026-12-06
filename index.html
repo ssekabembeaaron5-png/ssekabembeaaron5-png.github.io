@@ -5,459 +5,302 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DARON ICE DATA & AIRTIME</title>
-
 <style>
 *{box-sizing:border-box}
-
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#0755a5;
- color:white;
-}
-
-header{
- text-align:center;
- padding:20px 12px;
-}
-
-.logo{
- width:130px;
- height:130px;
- object-fit:contain;
- border-radius:12px;
- background:white;
-}
-
-.brand-name{
- font-size:23px;
- font-weight:bold;
- letter-spacing:2px;
- margin:10px 0 5px;
-}
-
-.tagline{font-size:13px}
-
-.container{
- max-width:520px;
- margin:auto;
- padding:15px;
-}
-
-.panel{
- background:white;
- color:#111;
- border-radius:15px;
- padding:18px;
- margin:12px 0;
-}
-
-h2{text-align:center}
-
-.networks{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:12px;
-}
-
-button{
- border:0;
- border-radius:10px;
- padding:14px;
- font-size:16px;
- font-weight:bold;
- cursor:pointer;
-}
-
-.network{min-height:90px}
-
-.mtn{
- background:#ffdf00;
- color:#111;
-}
-
-.airtel{
- background:#e32636;
- color:white;
-}
-
-.bundle{
- width:100%;
- background:white;
- color:#111;
- border:1px solid #ddd;
- text-align:left;
- margin:6px 0;
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:8px;
-}
-
-.bundle small{
- display:block;
- color:#555;
- font-weight:normal;
- margin-top:5px;
-}
-
-.price{
- font-weight:bold;
- white-space:nowrap;
-}
-
-.primary{
- background:#0755a5;
- color:white;
- width:100%;
- margin-top:12px;
-}
-
-.back{
- background:#333;
- color:white;
- width:100%;
- margin-top:10px;
-}
-
-input{
- width:100%;
- padding:14px;
- border:1px solid #bbb;
- border-radius:9px;
- font-size:16px;
- margin:9px 0;
-}
-
-.note{
- font-size:13px;
- line-height:1.5;
- color:#555;
-}
-
-.warning{
- background:#fff4d5;
- color:#6a4800;
- padding:12px;
- border-radius:9px;
- font-size:13px;
- line-height:1.5;
-}
-
+body{margin:0;font-family:Arial,sans-serif;background:#071a36;color:#fff}
+header{text-align:center;padding:22px 12px;background:#102b50}
+.logo{width:110px;height:110px;object-fit:contain;border-radius:12px}
+header h1{margin:10px 0 5px}
+header p{color:#dbeafe}
+main{max-width:900px;margin:auto;padding:15px}
+.card{background:#fff;color:#10213a;border-radius:13px;padding:17px;margin:15px 0}
+h2{margin-top:0}
+.networks{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.network{padding:15px;border-radius:10px;text-align:center;font-weight:bold}
+.mtn{background:#ffdf00;color:#111}
+.airtel{background:#e32636;color:#fff}
+input,select,button{width:100%;padding:12px;margin:7px 0;border-radius:7px;border:1px solid #ccd4df;font-size:16px}
+button{background:#123c70;color:white;border:0;font-weight:bold;cursor:pointer}
+button:hover{opacity:.9}
+.admin{background:#132c4e}
+.admin h2{color:#fff}
+.admin p{color:#dce8f7}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#eaf1fa;color:#10213a;padding:13px;border-radius:9px}
+.stat strong{display:block;font-size:23px;margin-top:6px}
+table{width:100%;border-collapse:collapse;color:#10213a;font-size:13px}
+th,td{padding:9px;border-bottom:1px solid #ddd;text-align:left}
+.table-wrap{overflow-x:auto}
+.small{font-size:12px;color:#64748b}
 .hidden{display:none}
-
-footer{
- text-align:center;
- padding:22px;
- font-size:12px;
-}
-
-body.mtnTheme{
- background:#f4d400;
- color:#111;
-}
-
-body.airtelTheme{
- background:#d71935;
- color:white;
-}
-
-body.mtnTheme .primary{
- background:#222;
-}
-
-body.airtelTheme .primary{
- background:#a50016;
-}
-
-.status{
- font-size:13px;
- color:#555;
- text-align:center;
-}
+#chart{width:100%;height:260px;background:#f8fafc;border-radius:8px}
+footer{text-align:center;padding:20px;color:#cbd5e1}
+@media(max-width:500px){.networks{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
 </style>
 </head>
-
 <body>
 
 <header>
- <img
-  class="logo"
-  src="https://i.postimg.cc/v4VGj6km/file-000000005dd482118f7f9df5e8787ccd.jpg"
-  alt="DARON ICE Logo"
- >
- <div class="brand-name">DARON ICE</div>
- <div class="tagline">DATA & AIRTIME | UGANDA</div>
+<img class="logo"
+src="https://i.postimg.cc/v4VGj6km/file-000000005dd482118f7f9df5e8787ccd.jpg"
+alt="DARON ICE logo">
+<h1>DARON ICE DATA & AIRTIME</h1>
+<p>MTN & Airtel data services</p>
 </header>
 
-<div class="container">
-
-<section id="home" class="panel">
- <h2>Choose Your Network</h2>
- <p style="text-align:center">
-  Select a network to view available bundles.
- </p>
-
- <div class="networks">
-  <button class="network mtn"
-   onclick="chooseNetwork('mtn')">MTN</button>
-
-  <button class="network airtel"
-   onclick="chooseNetwork('airtel')">AIRTEL</button>
- </div>
-</section>
-
-<section id="menu" class="panel hidden">
- <h2 id="networkTitle">Choose a bundle</h2>
- <p class="note">Select your preferred data bundle.</p>
-
- <div id="bundleList"></div>
-
- <button class="back" onclick="goHome()">
-  ← Back to networks
- </button>
-</section>
-
-<section id="details" class="panel hidden">
- <h2>Enter Recipient Number</h2>
-
- <p id="selectedBundle"></p>
-
- <label for="phone">Ugandan phone number</label>
-
- <input id="phone" type="tel"
-  placeholder="e.g. 0771234567">
-
- <button class="primary" onclick="confirmOrder()">
-  Continue
- </button>
-
- <button class="back" onclick="showMenu()">
-  ← Back to bundles
- </button>
-</section>
-
-<section id="confirmation" class="panel hidden">
- <h2>Confirm Your Order</h2>
-
- <div id="orderSummary"></div>
-
- <div class="warning">
-  DEMO MODE: Payments and automatic data delivery
-  are not connected yet. Do not send money using
-  this demonstration website.
- </div>
-
- <button class="primary" onclick="demoMessage()">
-  Place Demo Order
- </button>
-
- <button class="back" onclick="showDetails()">
-  ← Back
- </button>
-</section>
-
-<section id="message" class="panel hidden">
- <h2>Demo Order</h2>
-
- <p style="text-align:center">
-  Your order details have been checked successfully.
- </p>
-
- <p class="status">
-  No payment was collected and no data bundle was sent.
- </p>
-
- <button class="primary" onclick="goHome()">
-  Return Home
- </button>
-</section>
-
+<main>
+<section class="card">
+<h2>Choose your network</h2>
+<div class="networks">
+<div class="network mtn">MTN</div>
+<div class="network airtel">AIRTEL</div>
 </div>
 
+<h2>Place a demo order</h2>
+<label>Phone number</label>
+<input id="phone" placeholder="Enter phone number" inputmode="tel">
+
+<label>Network</label>
+<select id="network" onchange="loadBundles()">
+<option value="MTN">MTN</option>
+<option value="Airtel">Airtel</option>
+</select>
+
+<label>Choose bundle</label>
+<select id="bundle"></select>
+
+<button onclick="placeOrder()">Record demo order</button>
+<p class="small">Demo only: this does not accept payment or deliver data.</p>
+<p id="message"></p>
+</section>
+
+<section class="card">
+<h2>My records</h2>
+<input id="searchPhone" placeholder="Enter your phone number">
+<button onclick="myRecords()">View my records</button>
+<div class="table-wrap" id="myResults"></div>
+</section>
+
+<section class="card admin">
+<h2>Administrator Only</h2>
+<p>This is a public demo preview, not a secure administrator login.</p>
+<button onclick="showAdmin()">Open dashboard preview</button>
+</section>
+
+<section id="dashboard" class="hidden">
+<div class="card">
+<h2>Administrator dashboard preview</h2>
+<div class="stats">
+<div class="stat">MTN orders<strong id="mtnCount">0</strong></div>
+<div class="stat">Airtel orders<strong id="airtelCount">0</strong></div>
+<div class="stat">Total demo orders<strong id="totalCount">0</strong></div>
+<div class="stat">Popular bundle<strong id="popular">None</strong></div>
+</div>
+</div>
+
+<div class="card">
+<h2>MTN and Airtel order trend</h2>
+<canvas id="chart"></canvas>
+<p class="small">Yellow = MTN. Red = Airtel. Counts are demo orders, not verified unique customers.</p>
+</div>
+
+<div class="card">
+<h2>All demo orders</h2>
+<div class="table-wrap" id="allResults"></div>
+</div>
+
+<div class="card">
+<h2>Finance</h2>
+<p>Float, wholesale costs, expenses and real profit calculations are not enabled in this public demo.</p>
+</div>
+</section>
+</main>
+
 <footer>
- DARON ICE DATA & AIRTIME<br>
- Customer support details coming soon.
+DARON ICE DATA & AIRTIME
 </footer>
 
 <script>
-
-const bundles = {
-
- mtn:[
-  {name:"30 MB",valid:"Daily",price:null},
-  {name:"70 MB",valid:"Daily",price:null},
-  {name:"165 MB",valid:"Daily",price:null},
-  {name:"500 MB",valid:"Daily",price:null},
-  {name:"1 GB",valid:"Daily",price:900},
-  {name:"2.5 GB",valid:"Daily",price:2300},
-  {name:"5 GB",valid:"Daily",price:5500},
-  {name:"10 GB",valid:"Weekly",price:9500},
-  {name:"20 GB",valid:"30 Days",price:26500},
-  {name:"100 GB",valid:"30 Days",price:96000}
+const prices = {
+ MTN:[
+  ["1GB Daily",900],
+  ["2.5GB Daily",2300],
+  ["5GB Daily",5500],
+  ["10GB Weekly",9500],
+  ["20GB Monthly",26500],
+  ["100GB Monthly",96000]
  ],
-
- airtel:[
-  {name:"30 MB",valid:"Daily",price:null},
-  {name:"70 MB",valid:"Daily",price:null},
-  {name:"170 MB",valid:"Daily",price:null},
-  {name:"500 MB",valid:"Daily",price:1900},
-  {name:"1.5 GB",valid:"Daily",price:1500},
-  {name:"5 GB",valid:"Weekly",price:5500},
-  {name:"10 GB",valid:"Weekly",price:9500},
-  {name:"5 GB",valid:"30 Days",price:14500},
-  {name:"10 GB",valid:"30 Days",price:24000},
-  {name:"20 GB",valid:"30 Days",price:36000}
+ Airtel:[
+  ["500MB Daily",1900],
+  ["1.5GB Daily",1500],
+  ["5GB Weekly",5500],
+  ["10GB Weekly",9500],
+  ["5GB Monthly",14500],
+  ["10GB Monthly",24000],
+  ["20GB Monthly",36000]
  ]
-
 };
 
-let network="";
-let selected=null;
-
-function show(id){
- ["home","menu","details","confirmation","message"]
- .forEach(x=>{
-  document.getElementById(x).classList.toggle("hidden",x!==id);
- });
-
- window.scrollTo(0,0);
-}
-
-function chooseNetwork(n){
- network=n;
-
- document.body.className=n+"Theme";
-
- document.getElementById("networkTitle").textContent=
- n==="mtn"?"MTN DATA BUNDLES":"AIRTEL DATA BUNDLES";
-
- renderBundles();
- show("menu");
-}
-
-function renderBundles(){
-
- const list=document.getElementById("bundleList");
- list.innerHTML="";
-
- bundles[network].forEach(b=>{
-
-  const button=document.createElement("button");
-  button.className="bundle";
-
-  const info=document.createElement("span");
-
-  const name=document.createElement("strong");
-  name.textContent=b.name;
-
-  const validity=document.createElement("small");
-  validity.textContent=b.valid;
-
-  info.append(name,validity);
-
-  const price=document.createElement("span");
-  price.className="price";
-
-  price.textContent=
-   b.price===null
-   ?"Price pending"
-   :"UGX "+b.price.toLocaleString();
-
-  button.append(info,price);
-
-  if(b.price===null){
-   button.disabled=true;
-   button.style.opacity="0.65";
-  }else{
-   button.onclick=()=>selectBundle(b);
-  }
-
-  list.appendChild(button);
-
+function loadBundles(){
+ const network=document.getElementById("network").value;
+ const select=document.getElementById("bundle");
+ select.innerHTML="";
+ prices[network].forEach(item=>{
+  const option=document.createElement("option");
+  option.value=item[0];
+  option.textContent=item[0]+" — UGX "+item[1].toLocaleString();
+  select.appendChild(option);
  });
 }
+loadBundles();
 
-function selectBundle(b){
-
- selected=b;
-
- document.getElementById("selectedBundle").textContent=
- network.toUpperCase()+" | "+b.name+" | "+
- b.valid+" | UGX "+b.price.toLocaleString();
-
- document.getElementById("phone").value="";
-
- show("details");
+function getOrders(){
+ try{return JSON.parse(localStorage.getItem("daronOrders")||"[]")}
+ catch(e){return []}
 }
 
-function confirmOrder(){
+function placeOrder(){
+ const phone=document.getElementById("phone").value.trim();
+ const network=document.getElementById("network").value;
+ const bundle=document.getElementById("bundle").value;
 
- const phone=document.getElementById("phone")
- .value.trim().replace(/\s|-/g,"");
-
- const normal=phone.startsWith("+256")
- ?"0"+phone.slice(4):
- phone.startsWith("256")
- ?"0"+phone.slice(3):
- phone;
-
- if(!/^0[37][0-9]{8}$/.test(normal)){
-  alert("Please enter a valid Ugandan phone number.");
+ if(!phone||phone.length<9){
+  alert("Enter a valid phone number.");
   return;
  }
 
- const summary=document.getElementById("orderSummary");
- summary.innerHTML="";
+ const price=prices[network].find(x=>x[0]===bundle)[1];
+ const order={
+  ref:"DI"+Date.now(),
+  phone:phone,
+  network:network,
+  bundle:bundle,
+  amount:price,
+  date:new Date().toISOString(),
+  status:"Demo - Not submitted"
+ };
 
- const lines=[
-  ["Network",network.toUpperCase()],
-  ["Bundle",selected.name],
-  ["Validity",selected.valid],
-  ["Phone number",normal],
-  ["Price","UGX "+selected.price.toLocaleString()]
- ];
+ const orders=getOrders();
+ orders.push(order);
+ localStorage.setItem("daronOrders",JSON.stringify(orders));
 
- lines.forEach(([label,value])=>{
+ document.getElementById("message").textContent=
+ "Demo order recorded. No payment or data has been processed.";
+ document.getElementById("phone").value="";
+}
 
-  const p=document.createElement("p");
-  const strong=document.createElement("strong");
+function makeTable(orders){
+ if(!orders.length)return "<p>No records found.</p>";
+ let html="<table><tr><th>Reference</th><th>Network</th><th>Bundle</th><th>Amount</th><th>Status</th></tr>";
+ orders.forEach(o=>{
+  html+="<tr><td>"+o.ref+"</td><td>"+o.network+"</td><td>"+o.bundle+
+  "</td><td>UGX "+Number(o.amount).toLocaleString()+
+  "</td><td>"+o.status+"</td></tr>";
+ });
+ return html+"</table>";
+}
 
-  strong.textContent=label+": ";
+function myRecords(){
+ const phone=document.getElementById("searchPhone").value.trim();
+ const matches=getOrders().filter(o=>o.phone===phone);
+ document.getElementById("myResults").innerHTML=makeTable(matches);
+}
 
-  p.append(strong,document.createTextNode(value));
-  summary.appendChild(p);
+function showAdmin(){
+ document.getElementById("dashboard").classList.remove("hidden");
+ updateDashboard();
+}
 
+function updateDashboard(){
+ const orders=getOrders();
+ const mtn=orders.filter(o=>o.network==="MTN");
+ const airtel=orders.filter(o=>o.network==="Airtel");
+
+ document.getElementById("mtnCount").textContent=mtn.length;
+ document.getElementById("airtelCount").textContent=airtel.length;
+ document.getElementById("totalCount").textContent=orders.length;
+
+ const counts={};
+ orders.forEach(o=>counts[o.bundle]=(counts[o.bundle]||0)+1);
+ const popular=Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0];
+ document.getElementById("popular").textContent=popular||"None";
+
+ document.getElementById("allResults").innerHTML=makeTable(orders);
+ drawChart(orders);
+}
+
+function drawChart(orders){
+ const canvas=document.getElementById("chart");
+ const rect=canvas.getBoundingClientRect();
+ const dpr=window.devicePixelRatio||1;
+ canvas.width=rect.width*dpr;
+ canvas.height=260*dpr;
+ const ctx=canvas.getContext("2d");
+ ctx.scale(dpr,dpr);
+
+ const w=rect.width,h=260;
+ const left=40,right=15,top=20,bottom=35;
+ const plotW=w-left-right,plotH=h-top-bottom;
+
+ const days=[];
+ for(let i=6;i>=0;i--){
+  const d=new Date();
+  d.setDate(d.getDate()-i);
+  days.push(d);
+ }
+
+ const mtn=days.map(d=>orders.filter(o=>{
+  const od=new Date(o.date);
+  return o.network==="MTN"&&od.toDateString()===d.toDateString();
+ }).length);
+
+ const airtel=days.map(d=>orders.filter(o=>{
+  const od=new Date(o.date);
+  return o.network==="Airtel"&&od.toDateString()===d.toDateString();
+ }).length);
+
+ const max=Math.max(4,...mtn,...airtel);
+ ctx.clearRect(0,0,w,h);
+ ctx.font="11px Arial";
+ ctx.fillStyle="#334155";
+ ctx.strokeStyle="#d5deea";
+
+ for(let i=0;i<=4;i++){
+  const y=top+plotH-(i/4)*plotH;
+  ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(w-right,y);ctx.stroke();
+  ctx.fillText(Math.round(max*i/4),5,y+4);
+ }
+
+ days.forEach((d,i)=>{
+  const x=left+(i/6)*plotW;
+  ctx.fillText(d.toLocaleDateString("en",{weekday:"short"}),x-12,h-12);
  });
 
- show("confirmation");
+ function line(data,color){
+  ctx.beginPath();
+  data.forEach((v,i)=>{
+   const x=left+(i/6)*plotW;
+   const y=top+plotH-(v/max)*plotH;
+   if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+  });
+  ctx.strokeStyle=color;
+  ctx.lineWidth=3;
+  ctx.stroke();
+  data.forEach((v,i)=>{
+   const x=left+(i/6)*plotW;
+   const y=top+plotH-(v/max)*plotH;
+   ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);
+   ctx.fillStyle=color;ctx.fill();
+  });
+ }
+ line(mtn,"#e0b900");
+ line(airtel,"#e32636");
 }
 
-function demoMessage(){
- show("message");
-}
-
-function showMenu(){
- renderBundles();
- show("menu");
-}
-
-function showDetails(){
- show("details");
-}
-
-function goHome(){
-
- network="";
- selected=null;
-
- document.body.className="";
-
- show("home");
-}
-
+window.addEventListener("resize",()=>{
+ if(!document.getElementById("dashboard").classList.contains("hidden"))
+  updateDashboard();
+});
 </script>
-
 </body>
 </html>
-<!-- Website update -->
